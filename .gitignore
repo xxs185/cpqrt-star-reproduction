@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.snowcite/
+.codex/
+.claude/
+*.egg-info/
+dist/
+build/
+.eggs/
+mineru_extracted/
+*.pdf
+.env
+.venv/
+venv/
