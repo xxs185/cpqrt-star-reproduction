@@ -49,7 +49,7 @@ def build_params(algo_cls, is_3d: bool) -> dict:
         base["k_max"] = 2000
     needs_radius = algo_cls is not RRT
     if needs_radius:
-        base["radius"] = 50.0
+        base["radius"] = 20.0 if is_3d else 50.0
     if algo_cls in (QRRTStar, PSOQRRTStar, CQRRTStar, CPQRRTStar):
         base["depth"] = 2
     if algo_cls in (PSOQRRTStar, CPQRRTStar):
