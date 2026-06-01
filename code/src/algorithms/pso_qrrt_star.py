@@ -11,7 +11,8 @@ from ..sampling.pso import ParticleSwarmOptimizer
 class PSOQRRTStar(QRRTStar):
     """PSO-QRRT* uses PSO to bias the random sample toward the goal.
 
-    Fitness = omega1 * dist_to_goal + omega2 * collision_penalty.
+    Fitness = omega1 * dist_to_goal + omega2 (collision penalty).
+    omega2 should exceed the map diagonal to ensure collision-aware sampling.
     The best particle (gBest) becomes the candidate ``x_rand``.
     """
 
@@ -26,8 +27,7 @@ class PSOQRRTStar(QRRTStar):
         c2: float = 1.5,
         w_damping: float = 0.99,
         omega1: float = 1.0,
-        omega2: float = 1000.0,
-        P: float = 1000.0,
+        omega2: float = 10000.0,
         p_pso: float = 0.5,
         **kwargs,
     ) -> None:
@@ -41,18 +41,17 @@ class PSOQRRTStar(QRRTStar):
         self._w_damping = w_damping
         self._omega1 = omega1
         self._omega2 = omega2
-        self._P = P
         self.p_pso = p_pso
         self._pso: ParticleSwarmOptimizer = None  # built lazily per map
 
     def _build_fitness(self, map_: Map) -> Callable[[np.ndarray], float]:
         goal = map_.goal
-        omega1, omega2, P = self._omega1, self._omega2, self._P
+        omega1, omega2 = self._omega1, self._omega2
 
         def fitness(x: np.ndarray) -> float:
             d = float(np.linalg.norm(x - goal))
             if not map_.is_point_free(x):
-                return omega1 * d + omega2 * P
+                return omega1 * d + omega2
             return omega1 * d
 
         return fitness

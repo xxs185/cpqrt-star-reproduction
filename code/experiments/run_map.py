@@ -54,7 +54,7 @@ def build_params(algo_cls, is_3d: bool) -> dict:
         base["depth"] = 2
     if algo_cls in (PSOQRRTStar, CPQRRTStar):
         base.update(
-            dict(s=10, n_iter=10, w=0.7, c1=1.5, c2=1.5, w_damping=0.99, p_pso=0.5)
+            dict(s=10, n_iter=10, w=0.7, c1=1.5, c2=1.5, w_damping=0.99, p_pso=0.5, omega2=10000.0)
         )
         if is_3d:
             base.update(s=10, n_iter=10, p_pso=0.1)

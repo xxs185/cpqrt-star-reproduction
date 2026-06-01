@@ -111,11 +111,11 @@ class _AblationPlanner:
                     if self.rng.random() < self.p_pso:
                         if self._pso is None:
                             omega1 = 1.0
-                            P = 1000.0
+                            omega2 = 10000.0
                             def fit(x):
                                 d = float(np.linalg.norm(x - map_.goal))
                                 if not map_.is_point_free(x):
-                                    return omega1 * d + P
+                                    return omega1 * d + omega2
                                 return omega1 * d
                             from src.sampling.pso import ParticleSwarmOptimizer
                             self._pso = ParticleSwarmOptimizer(

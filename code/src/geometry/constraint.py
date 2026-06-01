@@ -41,7 +41,8 @@ def _rotate_toward(d_near: np.ndarray, d_new: np.ndarray, phi: float, sign: int)
     perp = d_new - proj
     perp_norm = np.linalg.norm(perp)
     if perp_norm < 1e-12:
-        return d_near.copy()
+        cos_p = np.cos(sign * phi)
+        return n * cos_p * np.linalg.norm(d_near)
     perp_u = perp / perp_norm
     # Rotate d_near within the local plane spanned by n and perp_u.
     cos_p, sin_p = np.cos(sign * phi), np.sin(sign * phi)
@@ -76,14 +77,12 @@ def apply_constraint(
     neg_score = _angle_between(cand_neg, d_new)
     best = cand_pos if pos_score < neg_score else cand_neg
 
-    n_new = float(np.linalg.norm(d_new))
-    if n_new < 1e-12:
-        return None
-    best = best / max(np.linalg.norm(best), 1e-12) * n_new
+    # Paper Algorithm 4: x_new = x_near + d_new · δ
+    best = best / max(np.linalg.norm(best), 1e-12) * delta
     x_reset = x_near.position + best
     if not map_.is_collision_free(x_near.position, x_reset):
         other = cand_neg if pos_score < neg_score else cand_pos
-        other = other / max(np.linalg.norm(other), 1e-12) * n_new
+        other = other / max(np.linalg.norm(other), 1e-12) * delta
         x_reset = x_near.position + other
         if not map_.is_collision_free(x_near.position, x_reset):
             return None
