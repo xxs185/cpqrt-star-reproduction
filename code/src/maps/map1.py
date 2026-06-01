@@ -48,7 +48,7 @@ class Map1(Map):
         for (a, b) in self.walls:
             if segment_intersects_thick_line(p1, p2, a, b, self.wall_thickness):
                 return False
-        if segment_intersects_thick_line(
+        if getattr(self, "has_diagonal", True) and segment_intersects_thick_line(
             p1, p2, self.diagonal_start, self.diagonal_end, self.diagonal_thickness
         ):
             return False

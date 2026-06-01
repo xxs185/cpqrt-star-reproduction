@@ -52,7 +52,7 @@ class PSOQRRTStar(QRRTStar):
         def fitness(x: np.ndarray) -> float:
             d = float(np.linalg.norm(x - goal))
             if not map_.is_point_free(x):
-                return omega1 * d + P
+                return omega1 * d + omega2 * P
             return omega1 * d
 
         return fitness

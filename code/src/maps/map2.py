@@ -13,6 +13,8 @@ class Map2(Map1):
     def __init__(self) -> None:
         super().__init__()
         self.name = "Map2"
+        # Map2 does not have the diagonal wall (paper Figure 10(b) shows only circles)
+        self.has_diagonal = False
         self.circles: List[Tuple[float, float, float]] = [
             (212, 210, 108),
             (257, 542, 23),

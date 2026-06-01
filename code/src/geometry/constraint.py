@@ -41,10 +41,7 @@ def _rotate_toward(d_near: np.ndarray, d_new: np.ndarray, phi: float, sign: int)
     perp = d_new - proj
     perp_norm = np.linalg.norm(perp)
     if perp_norm < 1e-12:
-        # d_new parallel to d_near — clamp angle to ±phi
-        cos_p, sin_p = np.cos(sign * phi), np.sin(sign * phi)
-        rotated_n = n * cos_p
-        return rotated_n * np.linalg.norm(d_near)
+        return d_near.copy()
     perp_u = perp / perp_norm
     # Rotate d_near within the local plane spanned by n and perp_u.
     cos_p, sin_p = np.cos(sign * phi), np.sin(sign * phi)
@@ -73,17 +70,21 @@ def apply_constraint(
         return x_new
 
     phi = np.radians(phi_max_deg)
-    # Try +phi and -phi; pick the one closer to the original d_new direction
     cand_pos = _rotate_toward(d_near, d_new, phi, +1)
     cand_neg = _rotate_toward(d_near, d_new, phi, -1)
     pos_score = _angle_between(cand_pos, d_new)
     neg_score = _angle_between(cand_neg, d_new)
-    order = [(cand_pos, pos_score), (cand_neg, neg_score)]
-    order.sort(key=lambda x: x[1])
+    best = cand_pos if pos_score < neg_score else cand_neg
 
-    for cand, _score in order:
-        cand = cand / max(np.linalg.norm(cand), 1e-12) * delta
-        x_reset = x_near.position + cand
-        if map_.is_collision_free(x_near.position, x_reset):
-            return x_reset
-    return None
+    n_new = float(np.linalg.norm(d_new))
+    if n_new < 1e-12:
+        return None
+    best = best / max(np.linalg.norm(best), 1e-12) * n_new
+    x_reset = x_near.position + best
+    if not map_.is_collision_free(x_near.position, x_reset):
+        other = cand_neg if pos_score < neg_score else cand_pos
+        other = other / max(np.linalg.norm(other), 1e-12) * n_new
+        x_reset = x_near.position + other
+        if not map_.is_collision_free(x_near.position, x_reset):
+            return None
+    return x_reset
