@@ -59,11 +59,6 @@ def draw_map(ax, map_):
     if hasattr(map_, "walls"):
         for (a, b) in map_.walls:
             draw_thick_line(a, b, map_.wall_thickness)
-    if hasattr(map_, "diagonal_start") and getattr(map_, "has_diagonal", True):
-        draw_thick_line(
-            map_.diagonal_start, map_.diagonal_end, map_.diagonal_thickness,
-            color="darkgray",
-        )
     if hasattr(map_, "circles"):
         for (cx, cy, r) in map_.circles:
             ax.add_patch(Circle((cx, cy), r, color="black"))

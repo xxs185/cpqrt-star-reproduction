@@ -29,10 +29,6 @@ class Map1(Map):
             (np.array([670, 40], dtype=float),  np.array([780, 40], dtype=float)),
         ]
         self.wall_thickness = 6.0
-        # Diagonal wall from Figure 10(a) — reconstructed from extracted paper image
-        self.diagonal_start = np.array([700, 0], dtype=float)
-        self.diagonal_end = np.array([50, 600], dtype=float)
-        self.diagonal_thickness = 6.0
         self.circles: List[Tuple[float, float, float]] = [
             (205, 253, 76),
             (306, 482, 22),
@@ -48,10 +44,6 @@ class Map1(Map):
         for (a, b) in self.walls:
             if segment_intersects_thick_line(p1, p2, a, b, self.wall_thickness):
                 return False
-        if getattr(self, "has_diagonal", True) and segment_intersects_thick_line(
-            p1, p2, self.diagonal_start, self.diagonal_end, self.diagonal_thickness
-        ):
-            return False
         for (cx, cy, r) in self.circles:
             if self._segment_intersects_circle(p1, p2, cx, cy, r):
                 return False

@@ -52,12 +52,6 @@ def draw_2d_map(ax, map_) -> None:
 
     for a, b in map_.walls:
         ax.plot([a[0], b[0]], [a[1], b[1]], color="#6f6f6f", linewidth=6)
-    if hasattr(map_, "diagonal_start") and getattr(map_, "has_diagonal", True):
-        ax.plot(
-            [map_.diagonal_start[0], map_.diagonal_end[0]],
-            [map_.diagonal_start[1], map_.diagonal_end[1]],
-            color="#6f6f6f", linewidth=map_.diagonal_thickness,
-        )
     for cx, cy, r in map_.circles:
         ax.add_patch(Circle((cx, cy), r, color="black"))
 
