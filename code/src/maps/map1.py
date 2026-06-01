@@ -10,16 +10,7 @@ from __future__ import annotations
 import numpy as np
 from typing import List, Tuple
 from .base import Map
-from ..geometry.collision import segment_intersects_thick_line, segment_distance_2d
-
-
-def _segment_distance_2d_public(
-    p1: np.ndarray, p2: np.ndarray, q1: np.ndarray, q2: np.ndarray
-) -> float:
-    """Exact minimum distance between two finite 2D segments."""
-    # Simplified: check if segments intersect, then minimum point-to-segment distances
-    from ..geometry.collision import _segment_distance_2d as impl
-    return impl(p1, p2, q1, q2)
+from ..geometry.collision import segment_intersects_thick_line
 
 
 class Map1(Map):
