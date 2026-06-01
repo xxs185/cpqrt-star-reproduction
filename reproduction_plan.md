@@ -102,8 +102,8 @@ code/
 │   │   └── cp_qrrt_star.py    # CP-QRRT*(论文)
 │   ├── sampling/
 │   │   ├── __init__.py
-│   │   ├── uniform.py         # 均匀采样
 │   │   └── pso.py             # PSO 采样(基于 notes/pso_canonical.md)
+│   │                           # 注:均匀采样逻辑内嵌在 PlannerBase._sample() 中
 │   ├── geometry/
 │   │   ├── __init__.py
 │   │   ├── steer.py           # Steer
@@ -111,20 +111,21 @@ code/
 │   │   └── collision.py       # CollisionFree(2D/3D)
 │   └── maps/
 │       ├── __init__.py
-│       ├── map1.py            # 800×650,2 墙 + 对角线
-│       ├── map2.py            # 800×650,6 圆形障碍
-│       └── map3.py            # 100×100×120,3D
+│       ├── map1.py            # 800×650,2 墙(缺口) + 对角线 + 4 圆
+│       ├── map2.py            # 800×650,继承 Map1 墙壁 + 9 圆
+│       └── map3.py            # 100×100×120,3D(2 墙 + 1 圆柱)
 ├── tests/
 │   ├── test_steer.py
 │   ├── test_collision.py
-│   ├── test_constraint.py
-│   ├── test_pso.py
-│   └── test_rrt.py
+│   ├── test_constrained_planners.py
+│   ├── test_maps.py
+│   ├── test_node_tree.py
+│   └── test_experiment_correctness.py
 ├── experiments/
 │   ├── run_map.py             # 单算法单地图入口
 │   ├── run_simulation1.py     # Sim1:四算法 × 三地图
 │   ├── run_simulation2.py     # Sim2:两算法 × 三地图
-│   └── run_ablation.py        # 消融实验(8 组)
+│   ├── run_ablation.py        # 消融实验(2^3=8 组)
 ├── results/
 │   ├── table2.csv             # 复现 Table 2
 │   ├── table3.csv             # 复现 Table 3
