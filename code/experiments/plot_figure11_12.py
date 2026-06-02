@@ -55,7 +55,7 @@ def draw_tree(ax, tree):
             ax.plot(
                 [node.parent.position[0], node.position[0]],
                 [node.parent.position[1], node.position[1]],
-                color="#4477AA", linewidth=0.3, alpha=0.35,
+                color="#4477AA", linewidth=0.8, alpha=0.45,
             )
 
 
