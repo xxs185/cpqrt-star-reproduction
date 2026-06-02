@@ -47,10 +47,14 @@ class CPQRRTStar(ConstraintTreeMixin, PSOQRRTStar):
         # Post-check: apply_constraint aligned x_new_pos relative to x_near's
         # parent direction.  If _choose_parent picked a different parent, the
         # actual deflection angle (best_parent.parent → best_parent → x_new)
-        # has not been validated — reject if it violates the limit.
+        # has not been validated — fall back to x_near as parent (the
+        # constraint was computed relative to x_near, so it is valid there).
         if best_parent is not x_near:
             if not self._parent_satisfies_constraint(best_parent, x_new_pos):
-                return None
+                best_parent = x_near
+                best_cost = x_near.cost + float(
+                    np.linalg.norm(x_new_pos - x_near.position)
+                )
         x_new = self.tree.add(x_new_pos, parent=best_parent, cost=best_cost)
         if x_new is None:
             return None

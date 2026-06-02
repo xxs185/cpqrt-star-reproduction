@@ -44,8 +44,9 @@ DEFAULT_3D = dict(delta=5.0, tol=8.0, k_max=5000, p_bias=0.2, seed=0)
 
 def build_params(algo_cls, is_3d: bool) -> dict:
     base = dict(DEFAULT_3D if is_3d else DEFAULT_2D)
-    # PSO variants need a smaller k_max for tractable runtime
-    if algo_cls in (PSOQRRTStar, CPQRRTStar):
+    # PSO-only variants need a smaller k_max for tractable runtime.
+    # CP-QRRT* keeps the default k_max=5000 (same as C-QRRT*).
+    if algo_cls is PSOQRRTStar:
         base["k_max"] = 2000
     needs_radius = algo_cls is not RRT
     if needs_radius:

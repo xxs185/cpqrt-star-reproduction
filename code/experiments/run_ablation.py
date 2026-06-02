@@ -136,8 +136,7 @@ class _AblationPlanner:
             return PSOQRRTStar(**common_2d, **common_radius, **common_depth, **common_pso)
         if self.use_pso and self.use_ancestry and self.use_constraint:
             return CPQRRTStar(
-                **{k: v for k, v in common_2d.items() if k != "k_max"},
-                k_max=2000,
+                **common_2d,
                 **common_radius,
                 **common_depth,
                 **common_constraint,
