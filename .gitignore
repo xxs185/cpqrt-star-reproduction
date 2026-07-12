@@ -5,6 +5,10 @@ __pycache__/
 .snowcite/
 .codex/
 .claude/
+.qoder/
+.trae-cn/
+.idea/
+.vscode/
 *.egg-info/
 dist/
 build/
@@ -14,3 +18,9 @@ mineru_extracted/
 .env
 .venv/
 venv/
+
+# temporary scratch files (do not commit)
+_tmp_*.py
+_smoke_test.py
+_final_analysis.txt
+render_check/

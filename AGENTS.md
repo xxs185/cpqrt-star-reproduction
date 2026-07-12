@@ -51,5 +51,4 @@ code/results/      output CSV, figures, per_trial.jsonl
 
 - Don't add new dependencies without updating requirements.txt
 - Don't change Map obstacle coordinates without updating tests
-- Don't modify CLAUDE.md without also updating AGENTS.md
 - Don't leave `__pycache__/` committed (see .gitignore)
