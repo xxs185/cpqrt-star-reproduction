@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite both the original paper and this repository."
+title: "CP-QRRT* Algorithm Reproduction (Python)"
+authors:
+  - name: "xxs185"
+date-released: "2026-07-12"
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/xxs185/cpqrt-star-reproduction"
+keywords:
+  - path-planning
+  - RRT
+  - RRT-star
+  - PSO
+  - hyper-redundant-manipulator
+  - constrained-planning
+preferred-citation:
+  type: article
+  title: "CP-QRRT*: A Path Planning Algorithm for Hyper-Redundant Manipulators Considering Joint Angle Constraints"
+  authors:
+    - family-names: "Wang"
+      given-names: "Tianya"
+    - family-names: "Ma"
+      given-names: "Guoliang"
+    - family-names: "Xu"
+      given-names: "Lisong"
+    - family-names: "Yu"
+      given-names: "Rui"
+  journal: "Sensors"
+  volume: 25
+  number: 5
+  pages: 1490
+  year: 2025
+  doi: "10.3390/s25051490"
